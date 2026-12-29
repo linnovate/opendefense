@@ -10,8 +10,9 @@ const Navbar: React.FC = () => {
 
   const links = [
     { name: 'אודות', href: isHomePage ? '#about' : '/#about' },
-    { name: 'תוכנית הכנס', href: '/schedule', isExternal: false },
-    { name: 'סיכום 2025', href: isHomePage ? '#recap' : '/#recap' },
+    { name: 'סיכום 2026', href: isHomePage ? '#recap' : '/#recap' },
+    { name: 'כנס 2026', href: '/2026', isExternal: false },
+    { name: 'תוכנית 2026', href: '/schedule', isExternal: false },
     { name: 'צור קשר', href: isHomePage ? '#contact' : '/#contact' }
   ];
 

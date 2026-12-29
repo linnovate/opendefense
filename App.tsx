@@ -3,10 +3,16 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-route
 import Navbar from './components/Navbar';
 
 const ScrollToTop = () => {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
+    const target = hash && document.getElementById(hash.slice(1));
+    if (target) {
+      // Wait for the Tailwind CDN script to style the page before measuring
+      const timer = setTimeout(() => target.scrollIntoView(), 100);
+      return () => clearTimeout(timer);
+    }
     window.scrollTo(0, 0);
-  }, [pathname]);
+  }, [pathname, hash]);
   return null;
 };
 import Hero from './components/Hero';
@@ -38,10 +44,46 @@ const Home = () => {
 
   return (
     <>
-      <Hero />
+      <Hero
+        year={2027}
+        date="1 באפריל, 2027"
+        cta={{ label: 'ההרשמה תיפתח בקרוב', href: '/#contact' }}
+      />
       <About />
       <Stats />
       <Contact />
+    </>
+  );
+};
+
+const Archive2026 = () => {
+  useEffect(() => {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { 
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    });
+
+    const elements = document.querySelectorAll('.reveal');
+    elements.forEach((el) => observer.observe(el));
+
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <>
+      <Hero
+        year={2026}
+        date="28 במאי, 2026"
+        cta={{ label: 'לתוכנית הכנס', href: '/schedule' }}
+      />
+      <About />
+      <Stats />
     </>
   );
 };
@@ -77,6 +119,7 @@ function App() {
         <main className="pt-16">
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/2026" element={<Archive2026 />} />
             <Route path="/schedule" element={<SchedulePage />} />
           </Routes>
         </main>
