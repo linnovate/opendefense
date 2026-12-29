@@ -25,7 +25,7 @@ const Stats: React.FC = () => {
     <section id="recap" className="py-24 bg-slate-900 border-b border-slate-800 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16 reveal">
-          <h2 className="text-3xl font-bold text-white sm:text-4xl">מה היה לנו ב-2025?</h2>
+          <h2 className="text-3xl font-bold text-white sm:text-4xl">מה היה לנו ב-2026?</h2>
           <p className="mt-4 text-xl text-slate-400">
             הצלחה מסחררת שחיברה את כל קצוות התעשייה
           </p>

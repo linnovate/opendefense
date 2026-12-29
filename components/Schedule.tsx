@@ -50,7 +50,7 @@ const Schedule: React.FC = () => {
       <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center mb-10 reveal">
           <h2 className="text-xs text-primary font-black tracking-widest uppercase mb-1">SCHEDULE</h2>
-          <p className="text-3xl font-black text-slate-900 sm:text-4xl tracking-tight">תוכנית הכנס</p>
+          <p className="text-3xl font-black text-slate-900 sm:text-4xl tracking-tight">תוכנית הכנס 2026</p>
           <div className="mt-4 w-16 h-1 bg-primary mx-auto rounded-full"></div>
         </div>
 

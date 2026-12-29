@@ -1,7 +1,13 @@
 import React from 'react';
 import { Calendar, MapPin, ChevronDown } from 'lucide-react';
 
-const Hero: React.FC = () => {
+interface HeroProps {
+  year: number;
+  date: string;
+  cta: { label: string; href: string };
+}
+
+const Hero: React.FC<HeroProps> = ({ year, date, cta }) => {
   return (
     <section className="relative h-screen flex items-center justify-center overflow-hidden">
       {/* Background Image with Overlay */}
@@ -23,7 +29,7 @@ const Hero: React.FC = () => {
         </div>
        
         <h1 className="text-5xl md:text-7xl font-black text-white tracking-tight mb-6 drop-shadow-2xl animate-fade-in">
-          <span className="block">OpenDefense 2027</span>
+          <span className="block">OpenDefense {year}</span>
           <span className="block text-transparent bg-clip-text bg-gradient-to-r from-white via-primary to-secondary mt-2">
 חדשנות פתוחה במגזר הביטחוני          </span>
         </h1>
@@ -35,7 +41,7 @@ const Hero: React.FC = () => {
         <div className="mt-10 flex flex-col sm:flex-row justify-center items-center gap-6 text-sm font-medium text-slate-300 animate-fade-in delay-200">
           <div className="flex items-center gap-2 bg-slate-800/50 px-4 py-2 rounded-lg border border-slate-700 backdrop-blur-sm">
             <Calendar className="text-primary" size={20} />
-            <span>28 למאי, 2027</span>
+            <span>{date}</span>
           </div>
           <div className="flex items-center gap-2 bg-slate-800/50 px-4 py-2 rounded-lg border border-slate-700 backdrop-blur-sm">
             <MapPin className="text-primary" size={20} />
@@ -45,10 +51,10 @@ const Hero: React.FC = () => {
 
         <div className="mt-12 animate-fade-in delay-300">
           <a
-            href="/#contact"
+            href={cta.href}
             className="inline-flex items-center justify-center px-8 py-4 border border-transparent text-lg font-bold rounded-full text-slate-900 bg-gradient-to-r from-primary to-lime-500 hover:from-lime-400 hover:to-primary transition-all shadow-[0_0_20px_rgba(163,230,53,0.3)] hover:shadow-[0_0_30px_rgba(163,230,53,0.5)] transform hover:-translate-y-1"
           >
-            להרשמה ופרטים נוספים
+            {cta.label}
           </a>
         </div>
       </div>
